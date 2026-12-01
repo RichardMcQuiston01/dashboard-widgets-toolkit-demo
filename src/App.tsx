@@ -8,6 +8,7 @@ import {
   withClones,
   withDetailLink,
   type DetailLink,
+  type StreamStatus,
   type WidgetDefinition,
 } from '@richardmcquiston01/dashboard-widgets-toolkit';
 import {
@@ -54,6 +55,11 @@ import {
   type ThemeChoice,
 } from './data/themes';
 import {
+  FEED_MESSAGES_PER_SECOND,
+  LIVE_MIN_INTERVAL_MS,
+  liveStreams,
+} from './data/liveFeed';
+import {
   ERROR_DEMO_KEY,
   dashboardFilters,
   loadWidgetDetail,
@@ -64,6 +70,12 @@ import {
 } from './data/widgets';
 
 type Theme = 'light' | 'dark';
+
+const FEED_STATUS_TEXT: Readonly<Record<StreamStatus, string>> = {
+  connected: 'connected',
+  reconnecting: 'connecting or reconnecting',
+  closed: 'closed',
+};
 
 interface LocaleOption {
   readonly label: string;
@@ -208,6 +220,8 @@ export function App(): ReactElement {
   const [showErrorDemo, setShowErrorDemo] = useState<boolean>(false);
   const [refreshCount, setRefreshCount] = useState<number>(0);
   const [outage, setOutage] = useState<boolean>(false);
+  // What the live feed's first card last reported through `onStreamStatus`.
+  const [feedStatus, setFeedStatus] = useState<StreamStatus | null>(null);
   const [introTab, setIntroTab] = useState<string | null>(null);
   const activeDefinitions: readonly WidgetDefinition[] = useMemo(
     () =>
@@ -265,6 +279,13 @@ export function App(): ReactElement {
   // Dashboard-level filters belong to the app (here: state). Only the widgets
   // that name a filter reload when it changes.
   const filterState = useDashboardFilters(dashboardFilters);
+  // Stable, so it never restarts anything; one card stands for the feed.
+  const handleStreamStatus = useCallback(
+    (key: string, status: StreamStatus): void => {
+      if (key === 'live-orders') setFeedStatus(status);
+    },
+    []
+  );
   // loadWhen 'visible': a widget loads the first time its card is on screen,
   // so the other pages cost nothing until they are shown, and `release` can
   // drop the data of pages the viewer left far behind (see below).
@@ -274,13 +295,19 @@ export function App(): ReactElement {
     shopContext,
     {
       loadWhen: 'visible',
+      // The Live feed page's cards are fed by streams (a key with a stream
+      // never calls its provider). The feed pushes ten messages a second;
+      // minIntervalMs shows at most one per second per card.
+      streams: liveStreams,
+      minIntervalMs: LIVE_MIN_INTERVAL_MS,
+      onStreamStatus: handleStreamStatus,
       optionValues,
       viewValues,
       filters: dashboardFilters,
       filterValues: filterState.values,
     }
   );
-  // With four pages, a page two away from the one in view is released: its
+  // With five pages, a page two away from the one in view is released: its
   // payloads are dropped and it loads again when the viewer returns to it.
   const pageInView: string | undefined =
     stored.activePage ?? pageList(stored.layout)[0]?.key;
@@ -458,7 +485,7 @@ export function App(): ReactElement {
               <div className="grid gap-3 sm:grid-cols-2">
                 <ToggleSwitch
                   label="Pages"
-                  hint="Four pages with a page bar, or one page."
+                  hint="Five pages with a page bar, or one page."
                   checked={hasPages}
                   onChange={handleTogglePages}
                 />
@@ -476,7 +503,7 @@ export function App(): ReactElement {
                 />
                 <ToggleSwitch
                   label="Simulate outage"
-                  hint="Refreshing Revenue, Refund rate, Revenue by month or an API adapter card fails."
+                  hint="Refreshing Revenue, Refund rate, Revenue by month or an API adapter card fails, and the live feed drops."
                   checked={outage}
                   onChange={handleToggleOutage}
                 />
@@ -537,6 +564,13 @@ export function App(): ReactElement {
               </select>
             </label>
           </SettingsDialog>
+          {pageInView === 'live' && feedStatus !== null ? (
+            <p role="status" className="mb-3 text-sm">
+              Live feed: {FEED_STATUS_TEXT[feedStatus]} (
+              {FEED_MESSAGES_PER_SECOND} messages a second, shown once a
+              second).
+            </p>
+          ) : null}
           <div ref={gridRef}>
             <WidgetSettingsProvider
               locale={localeOption.locale}
