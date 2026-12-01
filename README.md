@@ -92,7 +92,7 @@ the tab's controls opens it again):
   Switch to **Viewer** to see the same screen under a policy (allowed sources, a
   widget quota, only some fields editable): the server's check, `validateViewerSave`,
   refuses anything more, and a button tries to cheat it.
-- **Pages**: the four pages swipe on a touch screen, a card dragged by its
+- **Pages**: the five pages swipe on a touch screen, a card dragged by its
   handle onto another page's tab moves there (while customizing), and a page two
   away from the one in view is released and loads again when you come back
   (`loadWhen: 'visible'`, `release`, `farPageWidgetKeys`).
@@ -111,6 +111,15 @@ the tab's controls opens it again):
   **Simulate outage** makes the fixture answer 503, so refreshing one card
   shows the failed-refresh badge and keeps its last good data. `bindProviders` checks the widgets and providers fit
   together when the page loads.
+- **Live feed** page: three cards (a table, a KPI and a bar list) kept up to
+  date by `WidgetStream`s from a pretend order feed that pushes ten orders a
+  second ([`src/data/liveFeed.ts`](./src/data/liveFeed.ts)). A stream is given
+  `emit`, `fail` and `status`; the toolkit never opens the connection. The
+  dashboard passes `streams`, `minIntervalMs: 1000` (each card repaints at most
+  once a second) and `onStreamStatus` (the status line above the cards).
+  **Simulate outage** drops the connection: the cards keep their last data with
+  the failed-refresh note, and the streams reconnect by themselves once the
+  outage is off. Leaving for a far-away page disconnects the feed.
 - **Settings** (gear button): a modal with the light / dark mode, the color theme
   picker and the locale switcher.
 - **Locale switcher** (in Settings): formats numbers and currency per locale. Providers
@@ -138,7 +147,7 @@ the tab's controls opens it again):
 - **Locked widgets**: "Sync status" is pinned (it can still be hidden or
   minimized) and "Store policy" cannot be moved, hidden or minimized. The
   "Administrator" toggle passes `overrideLocks`.
-- **Pages**: four pages with a page bar (shown for two or more pages). While
+- **Pages**: five pages with a page bar (shown for two or more pages). While
   customizing, add, rename, move and delete pages, and move a widget to another
   page; the "Pages" toggle switches to a single page.
 - **Declared options and the Options dialog**: six widgets declare options with
