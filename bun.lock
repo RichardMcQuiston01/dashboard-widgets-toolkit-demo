@@ -5,7 +5,7 @@
     "": {
       "name": "dashboard-widgets-toolkit-demo",
       "dependencies": {
-        "@richardmcquiston01/dashboard-widgets-toolkit": "^0.40.0",
+        "@richardmcquiston01/dashboard-widgets-toolkit": "^0.40.1",
         "react": "^19.3.0",
         "react-dom": "^19.3.0",
       },
@@ -34,7 +34,7 @@
 
     "@oxc-project/types": ["@oxc-project/types@0.152.0", "", {}, "sha512-oM/5rLBm2tPkg0iBgkH/FOeR3PCDpY19GTgAZjMFM8h9WI9VW7cLgzp6nwtarYKmovavIQZ+Fe/RKX/8C8O/Rw=="],
 
-    "@richardmcquiston01/dashboard-widgets-toolkit": ["@richardmcquiston01/dashboard-widgets-toolkit@0.40.0", "", { "dependencies": { "@richardmcquiston01/storage-adapters": "^0.23.0" }, "peerDependencies": { "react": ">=18", "vue": ">=3.3" }, "optionalPeers": ["react", "vue"] }, "sha512-JdvG1ByZKcgWS1UIkMnP6K7DhGuL0Ue2tyJsUnYHqK/aYy/Psu5wCYx0mziKPO/iSAgdRbUgEVw1InTv57kZxg=="],
+    "@richardmcquiston01/dashboard-widgets-toolkit": ["@richardmcquiston01/dashboard-widgets-toolkit@0.40.1", "", { "dependencies": { "@richardmcquiston01/storage-adapters": "^0.23.0" }, "peerDependencies": { "react": ">=18", "vue": ">=3.3" }, "optionalPeers": ["react", "vue"] }, "sha512-5g1ixGzBkATCm+JYy2ZDrSORvMsFTU2q2S8ry+8NIgVkvsM/JzWNX9d32NJ5Dc3s6rhibCpQf8RXK9aC3TmmBg=="],
 
     "@richardmcquiston01/storage-adapters": ["@richardmcquiston01/storage-adapters@0.23.0", "", { "peerDependencies": { "react": ">=18" }, "optionalPeers": ["react"] }, "sha512-V90YTpWONd2NwVsmTMZbcp2eG9dEAM9HuYH2NLnSNAQT+1n+5AGEBvJOPsV7YXK0IgfQW3qLURDzSujcFwOTUQ=="],
 
