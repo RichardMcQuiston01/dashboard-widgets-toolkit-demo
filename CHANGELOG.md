@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed (toolkit 0.40.1)
+
+- Now uses `@richardmcquiston01/dashboard-widgets-toolkit` `^0.40.1`.
+  `bindProviders` is given `{ streams: liveStreams }` instead of a list with the
+  stream-fed widgets filtered out.
+
 ### Added (toolkit 0.40.0)
 
 - **Live feed** page (a fifth page): three cards fed by `WidgetStream`s from a
