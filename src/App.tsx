@@ -44,6 +44,7 @@ import { ThemePicker } from './components/ThemePicker';
 import { GearIcon, SettingsDialog } from './components/SettingsDialog';
 import { Overview } from './components/Overview';
 import { Section } from './components/Section';
+import { Transports } from './components/Transports';
 import { WidgetBuilder } from './components/WidgetBuilder';
 import { TabList, TabPanels, type TabDefinition } from './components/Tabs';
 import { LAYOUT_SCOPE, PAGED_LAYOUT, layoutPersistence } from './data/layouts';
@@ -110,7 +111,12 @@ function initialTheme(): Theme {
     : 'light';
 }
 
-const TAB_IDS: readonly string[] = ['dashboard', 'builder', 'overview'];
+const TAB_IDS: readonly string[] = [
+  'dashboard',
+  'transports',
+  'builder',
+  'overview',
+];
 
 /** Tabs that were merged into another: their old links still work. */
 const RETIRED_TABS: Readonly<Record<string, string>> = {
@@ -610,6 +616,31 @@ export function App(): ReactElement {
               />
             </WidgetSettingsProvider>
           </div>
+        </Section>
+      ),
+    },
+    {
+      id: 'transports',
+      label: 'Transports',
+      panel: (
+        <Section
+          id="transports"
+          title={TAB_INTROS['transports']?.title ?? 'Transports'}
+          hideHeading
+        >
+          <div className="mb-4 flex items-center gap-3">
+            <button
+              type="button"
+              className={iconButtonClass}
+              aria-haspopup="dialog"
+              aria-label="About this page"
+              title="About this page"
+              onClick={() => setIntroTab('transports')}
+            >
+              <InfoIcon />
+            </button>
+          </div>
+          <Transports context={shopContext} />
         </Section>
       ),
     },
