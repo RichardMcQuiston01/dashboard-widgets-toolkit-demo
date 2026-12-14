@@ -6,7 +6,9 @@
 
 - Tab introduction dialogs are now a lead sentence plus headed bullet lists
   (`src/data/intro.ts`: `lead` and `sections` replace `description`), matching
-  the Vue demo, instead of one long paragraph.
+  the Vue demo, instead of one long paragraph. Sections are grouped into at most
+  four slides with previous/next arrows, dots and the Left/Right keys
+  (`src/components/IntroCarousel.tsx`).
 
 ### Added (sources 0.1.0)
 

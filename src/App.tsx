@@ -37,6 +37,7 @@ import { DonateCard } from './components/DonateCard';
 import { InfoIcon, RefreshIcon } from './components/icons';
 import { ToggleSwitch } from './components/ToggleSwitch';
 import { ValidationLauncher } from './components/ValidationLauncher';
+import { IntroCarousel } from './components/IntroCarousel';
 import { INTRO_DELAY_MS, TAB_INTROS } from './data/intro';
 import { Footer } from './components/Footer';
 import { statusBadge } from './components/StatusBadge';
@@ -733,21 +734,7 @@ export function App(): ReactElement {
         onClose={() => setIntroTab(null)}
       >
         {introTab === null || TAB_INTROS[introTab] === undefined ? null : (
-          <div className="max-w-3xl space-y-4 text-sm text-slate-700 dark:text-slate-300">
-            <p className="text-base">{TAB_INTROS[introTab].lead}</p>
-            {TAB_INTROS[introTab].sections.map((section) => (
-              <section key={section.heading}>
-                <h3 className="mb-1 text-sm font-semibold text-brand-700 dark:text-brand-200">
-                  {section.heading}
-                </h3>
-                <ul className="list-disc space-y-1 pl-5 marker:text-brand-400">
-                  {section.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
+          <IntroCarousel key={introTab} intro={TAB_INTROS[introTab]} />
         )}
       </SettingsDialog>
     </div>
