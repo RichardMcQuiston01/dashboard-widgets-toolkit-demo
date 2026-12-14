@@ -732,9 +732,23 @@ export function App(): ReactElement {
         closeLabel="Close introduction"
         onClose={() => setIntroTab(null)}
       >
-        <p className="max-w-3xl text-sm text-slate-700 dark:text-slate-300">
-          {introTab === null ? '' : (TAB_INTROS[introTab]?.description ?? '')}
-        </p>
+        {introTab === null || TAB_INTROS[introTab] === undefined ? null : (
+          <div className="max-w-3xl space-y-4 text-sm text-slate-700 dark:text-slate-300">
+            <p className="text-base">{TAB_INTROS[introTab].lead}</p>
+            {TAB_INTROS[introTab].sections.map((section) => (
+              <section key={section.heading}>
+                <h3 className="mb-1 text-sm font-semibold text-brand-700 dark:text-brand-200">
+                  {section.heading}
+                </h3>
+                <ul className="list-disc space-y-1 pl-5 marker:text-brand-400">
+                  {section.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
       </SettingsDialog>
     </div>
   );
