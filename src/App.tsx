@@ -37,6 +37,7 @@ import { DonateCard } from './components/DonateCard';
 import { InfoIcon, RefreshIcon } from './components/icons';
 import { ToggleSwitch } from './components/ToggleSwitch';
 import { ValidationLauncher } from './components/ValidationLauncher';
+import { IntroCarousel } from './components/IntroCarousel';
 import { INTRO_DELAY_MS, TAB_INTROS } from './data/intro';
 import { Footer } from './components/Footer';
 import { statusBadge } from './components/StatusBadge';
@@ -44,6 +45,7 @@ import { ThemePicker } from './components/ThemePicker';
 import { GearIcon, SettingsDialog } from './components/SettingsDialog';
 import { Overview } from './components/Overview';
 import { Section } from './components/Section';
+import { Transports } from './components/Transports';
 import { WidgetBuilder } from './components/WidgetBuilder';
 import { TabList, TabPanels, type TabDefinition } from './components/Tabs';
 import { LAYOUT_SCOPE, PAGED_LAYOUT, layoutPersistence } from './data/layouts';
@@ -110,7 +112,12 @@ function initialTheme(): Theme {
     : 'light';
 }
 
-const TAB_IDS: readonly string[] = ['dashboard', 'builder', 'overview'];
+const TAB_IDS: readonly string[] = [
+  'dashboard',
+  'transports',
+  'builder',
+  'overview',
+];
 
 /** Tabs that were merged into another: their old links still work. */
 const RETIRED_TABS: Readonly<Record<string, string>> = {
@@ -614,6 +621,31 @@ export function App(): ReactElement {
       ),
     },
     {
+      id: 'transports',
+      label: 'Transports',
+      panel: (
+        <Section
+          id="transports"
+          title={TAB_INTROS['transports']?.title ?? 'Transports'}
+          hideHeading
+        >
+          <div className="mb-4 flex items-center gap-3">
+            <button
+              type="button"
+              className={iconButtonClass}
+              aria-haspopup="dialog"
+              aria-label="About this page"
+              title="About this page"
+              onClick={() => setIntroTab('transports')}
+            >
+              <InfoIcon />
+            </button>
+          </div>
+          <Transports context={shopContext} />
+        </Section>
+      ),
+    },
+    {
       id: 'builder',
       label: 'Widget Builder',
       panel: (
@@ -701,9 +733,9 @@ export function App(): ReactElement {
         closeLabel="Close introduction"
         onClose={() => setIntroTab(null)}
       >
-        <p className="max-w-3xl text-sm text-slate-700 dark:text-slate-300">
-          {introTab === null ? '' : (TAB_INTROS[introTab]?.description ?? '')}
-        </p>
+        {introTab === null || TAB_INTROS[introTab] === undefined ? null : (
+          <IntroCarousel key={introTab} intro={TAB_INTROS[introTab]} />
+        )}
       </SettingsDialog>
     </div>
   );
