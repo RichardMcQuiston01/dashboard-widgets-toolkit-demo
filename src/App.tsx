@@ -37,6 +37,7 @@ import { DonateCard } from './components/DonateCard';
 import { InfoIcon, RefreshIcon } from './components/icons';
 import { ToggleSwitch } from './components/ToggleSwitch';
 import { ValidationLauncher } from './components/ValidationLauncher';
+import { IntroCarousel } from './components/IntroCarousel';
 import { INTRO_DELAY_MS, TAB_INTROS } from './data/intro';
 import { Footer } from './components/Footer';
 import { statusBadge } from './components/StatusBadge';
@@ -732,9 +733,9 @@ export function App(): ReactElement {
         closeLabel="Close introduction"
         onClose={() => setIntroTab(null)}
       >
-        <p className="max-w-3xl text-sm text-slate-700 dark:text-slate-300">
-          {introTab === null ? '' : (TAB_INTROS[introTab]?.description ?? '')}
-        </p>
+        {introTab === null || TAB_INTROS[introTab] === undefined ? null : (
+          <IntroCarousel key={introTab} intro={TAB_INTROS[introTab]} />
+        )}
       </SettingsDialog>
     </div>
   );
